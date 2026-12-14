@@ -1,7 +1,7 @@
 package com.dayssky.zenithplus.utils;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 
 public class ParticleUtils {
 
-    private static final Map<String, Consumer<ClientboundLevelParticlesPacket>> particleListeners = new HashMap<>();
+    private static final Map<String, Consumer<ClientboundLevelParticlesPacket>> particleListeners = new ConcurrentHashMap<>();
 
     public static void onParticle(String key, Consumer<ClientboundLevelParticlesPacket> listener) {
         particleListeners.put(key, listener);

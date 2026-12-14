@@ -1,7 +1,6 @@
 package com.dayssky.zenithplus.boss;
 
 import com.dayssky.zenithplus.ZenithPlusClient;
-import com.dayssky.zenithplus.config.ZenithPlusConfig;
 import com.dayssky.zenithplus.hud.HudCountdownTimer;
 import com.dayssky.zenithplus.hud.HudEntry;
 import com.dayssky.zenithplus.hud.HudManager;
@@ -17,7 +16,6 @@ public class BroodHelper {
     private static Float corePhaseStartHealth = null;
     private static Slime trackedCore = null;
     private static boolean wasGlowing = false;
-    private static final ZenithPlusConfig CONFIG = ZenithPlusClient.getConfig();
     private static final HudEntry timerHud = new HudEntry(
         "wpTimer",
         "Weakpoint Timer",
@@ -32,7 +30,7 @@ public class BroodHelper {
         ChatUtils.onTitle("broodmother", text -> {
             if (text.contains("The Broodmother")) {
                 active = true;
-                if (CONFIG.brood.weakpointTimer) timer.start(5);
+                if (ZenithPlusClient.getConfig().brood.weakpointTimer) timer.start(5);
                 ChatUtils.onChatMessage("broodmother_end", t -> {
                     if (t.startsWith("[Zenith Party] Your party earned 18")) {
                         ChatUtils.removeChat("broodmother_end");
@@ -55,7 +53,7 @@ public class BroodHelper {
             boolean isGlowing = trackedCore.isCurrentlyGlowing();
             if (wasGlowing && !isGlowing) {
                 corePhaseStartHealth = null;
-                if (CONFIG.brood.weakpointTimer) timer.start(10);
+                if (ZenithPlusClient.getConfig().brood.weakpointTimer) timer.start(10);
             }
             wasGlowing = isGlowing;
         });
@@ -63,7 +61,7 @@ public class BroodHelper {
 
     public static boolean isBroodmother(Entity entity) {
         if (!active) return false;
-        if (!CONFIG.brood.removeFire) return false;
+        if (!ZenithPlusClient.getConfig().brood.removeFire) return false;
         if (!(entity instanceof Slime slime)) return false;
         if (!slime.hasCustomName()) return false;
         var name = slime.getCustomName();
@@ -72,7 +70,7 @@ public class BroodHelper {
 
     public static boolean isCore(Entity entity) {
         if (!active) return false;
-        if (!CONFIG.brood.coreHealthColor) return false;
+        if (!ZenithPlusClient.getConfig().brood.coreHealthColor) return false;
         if (!(entity instanceof Slime slime)) return false;
         if (!slime.isCurrentlyGlowing()) return false;
         if (!slime.hasCustomName()) return false;
@@ -107,7 +105,7 @@ public class BroodHelper {
 
     public static boolean isLimb(Entity entity) {
         if (!active) return false;
-        if (!CONFIG.brood.limbHealthColor) return false;
+        if (!ZenithPlusClient.getConfig().brood.limbHealthColor) return false;
         if (!(entity instanceof LivingEntity living)) return false;
         if (!living.hasCustomName()) return false;
         var name = living.getCustomName();
